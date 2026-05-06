@@ -34,16 +34,14 @@ export function applyAttribution(options: ApplyAttributionOptions): AttributionR
   const withFooter = `${content}${footer}`;
 
   if ([...withFooter].length >= limit) {
-    // For X only: truncate body to always fit the footer, appending '…' if truncated.
+    // Truncate body on all platforms to always fit the footer, appending '…'.
     // Max body codepoints (including '…') = limit - footerCPs
-    if (platform === 'x') {
-      const footerCPs = [...footer].length;
-      const maxBodyCPs = limit - footerCPs;
-      const bodyChars = [...content];
-      if (bodyChars.length >= maxBodyCPs) {
-        const truncated = bodyChars.slice(0, maxBodyCPs - 1).join('') + '…';
-        return { content: `${truncated}${footer}`, warned: false };
-      }
+    const footerCPs = [...footer].length;
+    const maxBodyCPs = limit - footerCPs;
+    const bodyChars = [...content];
+    if (bodyChars.length >= maxBodyCPs) {
+      const truncated = bodyChars.slice(0, maxBodyCPs - 1).join('') + '…';
+      return { content: `${truncated}${footer}`, warned: true };
     }
     return { content, warned: true };
   }

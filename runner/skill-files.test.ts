@@ -388,6 +388,12 @@ describe('draft-x.md', () => {
     expect(read('draft-x.md')).toMatch(/280/);
   });
 
+  it('instructs model to leave headroom for the 16-char attribution footer (§review-high)', () => {
+    const content = read('draft-x.md');
+    // Max body = 280 - 16 = 264; prompt must mention 264 or the headroom constraint
+    expect(content).toMatch(/264|headroom.*footer|footer.*headroom|16.char/i);
+  });
+
   it('does not itself contain any of the seven forbidden phrases', () => {
     assertNoForbiddenPhrases(read('draft-x.md'), 'draft-x.md');
   });
