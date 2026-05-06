@@ -17,6 +17,8 @@ export interface RunDraftChangelogOptions {
   skillPath: string;
   git: GitRunner;
   llm: LlmRunner;
+  /** Test injection: override skill file content without reading from disk. */
+  skillContentOverride?: string;
 }
 
 export interface PostMeta {
@@ -31,4 +33,5 @@ export interface RunnerResult {
   postFolder: string;
   meta: PostMeta;
   llmResponse: string;
+  contextTruncated: boolean;
 }

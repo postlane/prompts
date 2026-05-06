@@ -1,5 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import type { RunDraftChangelogOptions, RunnerResult } from './types.js';
+import { validateLlmResponse } from './validation.js';
 
 export class ChangelogError extends Error {
   constructor(message: string) {
@@ -30,10 +31,12 @@ async function readSkillFile(skillPath: string): Promise<string> {
 
 const GIT_LOG_MAX_BYTES = 40_000;
 const GIT_LOG_MAX_COMMITS = 30;
+const MAX_INPUT_CHARS = 400_000;
+const MIN_DISTINCT_CHANGES = 3;
 
-function truncateGitLog(gitLog: string): string {
+function truncateGitLog(gitLog: string): { log: string; truncated: boolean } {
   if (gitLog.length <= GIT_LOG_MAX_BYTES) {
-    return gitLog;
+    return { log: gitLog, truncated: false };
   }
 
   const lines = gitLog.split('\n');
@@ -42,7 +45,7 @@ function truncateGitLog(gitLog: string): string {
   const truncatedLog = recentLines.join('\n');
 
   const note = `[Note: git log truncated to most recent ${GIT_LOG_MAX_COMMITS} commits. Full history had ${totalCommits} commits.]`;
-  return `${note}\n${truncatedLog}`;
+  return { log: `${note}\n${truncatedLog}`, truncated: true };
 }
 
 function resolveRange(
@@ -71,7 +74,7 @@ function resolveRange(
 export async function runDraftChangelog(
   options: RunDraftChangelogOptions,
 ): Promise<RunnerResult> {
-  const { repoPath, skillPath, git, llm } = options;
+  const { repoPath, skillPath, git, llm, skillContentOverride } = options;
 
   const tags = git.latestTags({ repoPath });
   const initialCommit = git.initialCommit({ repoPath });
@@ -79,11 +82,17 @@ export async function runDraftChangelog(
   const range = resolveRange(options.from, options.to, tags, initialCommit);
 
   const rawGitLog = git.log({ repoPath, from: range.from, to: range.to });
-  const gitLog = truncateGitLog(rawGitLog);
+  const commitCount = rawGitLog.split('\n').filter(l => l.trim().length > 0).length;
+  if (commitCount < MIN_DISTINCT_CHANGES) {
+    throw new ChangelogError(
+      `Changelog requires at least 3 distinct changes; this range has ${commitCount}. Extend the range or combine with a previous release.`,
+    );
+  }
+  const { log: gitLog, truncated: contextTruncated } = truncateGitLog(rawGitLog);
   const diffStat = git.diffStat({ repoPath, from: range.from, to: range.to });
   const tagAnnotation = git.tagAnnotation({ repoPath, tag: range.to });
 
-  const skillContent = await readSkillFile(skillPath);
+  const skillContent = skillContentOverride ?? await readSkillFile(skillPath);
 
   const prompt = [
     skillContent,
@@ -95,11 +104,25 @@ export async function runDraftChangelog(
     .filter(Boolean)
     .join('\n\n');
 
+  if (prompt.length > MAX_INPUT_CHARS) {
+    throw new ChangelogError(
+      `Prompt exceeds maximum input length (${prompt.length} chars). Reduce the git log range or skill file size.`,
+    );
+  }
+
   const llmResponse = await llm.complete(prompt);
 
   if (llmResponse.length > 50_000) {
     throw new ChangelogError(
       `LLM response exceeded maximum length (${llmResponse.length} chars). The model may have hallucinated. Try again.`,
+    );
+  }
+
+  const violations = validateLlmResponse(llmResponse);
+  if (violations.length > 0) {
+    const phrases = violations.map((v) => `"${v.phrase}"`).join(', ');
+    throw new ChangelogError(
+      `Response contains forbidden phrase(s): ${phrases}. Regenerate to fix the voice guide regression.`,
     );
   }
 
@@ -116,5 +139,6 @@ export async function runDraftChangelog(
       createdAt: new Date().toISOString(),
     },
     llmResponse,
+    contextTruncated,
   };
 }

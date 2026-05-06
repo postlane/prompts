@@ -6,7 +6,9 @@ You are writing a single post for X (formerly Twitter). Output sets `platforms: 
 
 ## Character limit
 
-280 characters (hard limit). Count every character including spaces, punctuation, and the URL. Attribution footer counts against this limit.
+280 characters (hard limit). Count every character including spaces, punctuation, and the URL.
+
+The attribution footer `📮 postlane.dev` (preceded by a newline) is 16 characters. Write your post body to a maximum of **264 characters** to leave headroom for the footer. Do not count the footer in your body — it is appended automatically.
 
 ## Voice
 

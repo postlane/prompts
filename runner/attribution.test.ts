@@ -62,11 +62,17 @@ describe('applyAttribution — X platform, attribution enabled', () => {
 // ---------------------------------------------------------------------------
 
 describe('applyAttribution — X platform, body too long for footer (truncation)', () => {
+  it('sets warned: true when X body is truncated to fit footer (§review-high)', () => {
+    const body = 'a'.repeat(265);
+    const result = applyAttribution({ content: body, platform: 'x', attribution: true });
+    expect(result.warned).toBe(true);
+  });
+
   it('truncates body and appends footer when body is 265 chars, total = 280', () => {
     const body = 'a'.repeat(265);
     const result = applyAttribution({ content: body, platform: 'x', attribution: true });
 
-    expect(result.warned).toBe(false);
+    expect(result.warned).toBe(true);
     expect(result.content).toContain(ATTRIBUTION_FOOTER);
     expect([...result.content].length).toBe(280);
     // body line: 264 'a' chars + '…' = 265 codepoints
@@ -80,7 +86,7 @@ describe('applyAttribution — X platform, body too long for footer (truncation)
     const body = 'a'.repeat(300);
     const result = applyAttribution({ content: body, platform: 'x', attribution: true });
 
-    expect(result.warned).toBe(false);
+    expect(result.warned).toBe(true);
     expect(result.content).toContain(ATTRIBUTION_FOOTER);
     expect([...result.content].length).toBe(280);
   });
@@ -130,13 +136,26 @@ describe('applyAttribution — Bluesky (300 char limit)', () => {
     expect(result.warned).toBe(false);
   });
 
-  it('warns and does not append when Bluesky post would exceed 300 chars with footer', () => {
+  it('truncates body and appends footer when Bluesky post would exceed 300 chars (§review-ml-medium)', () => {
     // Footer = '\n📮 postlane.dev' = 16 chars. 285 + 16 = 301 > 300.
+    // Expected: truncate body to 283 + '…' = 284, total = 284 + 16 = 300.
     const body = 'a'.repeat(285);
     const result = applyAttribution({ content: body, platform: 'bluesky', attribution: true });
 
     expect(result.warned).toBe(true);
-    expect(result.content).not.toContain(ATTRIBUTION_FOOTER);
+    expect(result.content).toContain(ATTRIBUTION_FOOTER);
+    expect([...result.content].length).toBe(300);
+  });
+
+  it('truncates Mastodon body and appends footer when over 500-char limit (§review-ml-medium)', () => {
+    // Footer = 16 chars. 490 + 16 = 506 > 500.
+    // Expected: truncate body to 483 + '…' = 484, total = 484 + 16 = 500.
+    const body = 'a'.repeat(490);
+    const result = applyAttribution({ content: body, platform: 'mastodon', attribution: true });
+
+    expect(result.warned).toBe(true);
+    expect(result.content).toContain(ATTRIBUTION_FOOTER);
+    expect([...result.content].length).toBe(500);
   });
 });
 

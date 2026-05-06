@@ -362,12 +362,176 @@ describe('runDraftChangelog — response length guard', () => {
 });
 
 // ---------------------------------------------------------------------------
+// Truncation flag in result (§review-critical)
+// ---------------------------------------------------------------------------
+
+describe('runDraftChangelog — contextTruncated in result', () => {
+  it('sets contextTruncated: true when git log exceeds the size limit', async () => {
+    const commitLine = 'x'.repeat(1_100) + '\n';
+    const commits = Array.from({ length: 40 }, (_, i) => `commit${String(i).padStart(3, '0')} ${commitLine}`);
+    const git = makeGitRunner({ log: vi.fn().mockReturnValue(commits.join('')) });
+    const llm = makeLlmRunner();
+
+    const result = await runDraftChangelog({
+      from: 'v0.3.1', to: 'v0.4.0',
+      repoPath: '/fake/repo', skillPath: '/fake/skill.md', git, llm,
+    });
+
+    expect(result.contextTruncated).toBe(true);
+  });
+
+  it('sets contextTruncated: false when git log is within limits', async () => {
+    const git = makeGitRunner({ log: vi.fn().mockReturnValue(REALISTIC_GIT_LOG) });
+    const llm = makeLlmRunner();
+
+    const result = await runDraftChangelog({
+      from: 'v0.3.1', to: 'v0.4.0',
+      repoPath: '/fake/repo', skillPath: '/fake/skill.md', git, llm,
+    });
+
+    expect(result.contextTruncated).toBe(false);
+  });
+});
+
+// ---------------------------------------------------------------------------
+// Max input length guard (§review-ml-low)
+// ---------------------------------------------------------------------------
+
+describe('runDraftChangelog — max input length', () => {
+  it('throws ChangelogError before calling LLM when prompt exceeds MAX_INPUT_CHARS (§review-ml-low)', async () => {
+    // 400KB skill file to push the prompt over the 400_000 char limit
+    const hugeSkill = 'a'.repeat(400_001);
+    const git = makeGitRunner();
+    const llm = makeLlmRunner();
+
+    await expect(
+      runDraftChangelog({
+        from: 'v0.3.1', to: 'v0.4.0',
+        repoPath: '/fake/repo',
+        skillPath: '/fake/skill.md',
+        git,
+        llm,
+        skillContentOverride: hugeSkill,
+      }),
+    ).rejects.toThrow(/prompt exceeds maximum input length/i);
+    expect(llm.complete).not.toHaveBeenCalled();
+  });
+});
+
+// ---------------------------------------------------------------------------
+// Voice guide regression detection (§review-ml-medium)
+// ---------------------------------------------------------------------------
+
+describe('runDraftChangelog — voice guide regression detection (§review-ml-medium)', () => {
+  it('throws ChangelogError when LLM response contains a forbidden phrase', async () => {
+    const git = makeGitRunner();
+    const llm: LlmRunner = {
+      complete: vi.fn().mockResolvedValue('Excited to share our v0.4.0 release with dark mode.'),
+    };
+
+    await expect(
+      runDraftChangelog({
+        from: 'v0.3.1', to: 'v0.4.0',
+        repoPath: '/fake/repo', skillPath: '/fake/skill.md', git, llm,
+      }),
+    ).rejects.toThrow(/forbidden phrase/i);
+  });
+
+  it('includes the violating phrase in the error message', async () => {
+    const git = makeGitRunner();
+    const llm: LlmRunner = {
+      complete: vi.fn().mockResolvedValue('Seamlessly integrates with your workflow.'),
+    };
+
+    await expect(
+      runDraftChangelog({
+        from: 'v0.3.1', to: 'v0.4.0',
+        repoPath: '/fake/repo', skillPath: '/fake/skill.md', git, llm,
+      }),
+    ).rejects.toThrow(/seamlessly/i);
+  });
+
+  it('succeeds when LLM response has no forbidden phrases', async () => {
+    const git = makeGitRunner();
+    const llm = makeLlmRunner(); // LLM_RESPONSE has no forbidden phrases
+
+    await expect(
+      runDraftChangelog({
+        from: 'v0.3.1', to: 'v0.4.0',
+        repoPath: '/fake/repo', skillPath: '/fake/skill.md', git, llm,
+      }),
+    ).resolves.toBeDefined();
+  });
+});
+
+// ---------------------------------------------------------------------------
+// Semantic validation — minimum distinct changes (§review-ml-medium)
+// ---------------------------------------------------------------------------
+
+describe('runDraftChangelog — semantic validation (§review-ml-medium)', () => {
+  it('throws ChangelogError when git log has fewer than 3 commits', async () => {
+    const git = makeGitRunner({
+      log: vi.fn().mockReturnValue('abc1234 Fix typo in README'),
+    });
+    const llm = makeLlmRunner();
+
+    await expect(
+      runDraftChangelog({
+        from: 'v0.3.1', to: 'v0.4.0',
+        repoPath: '/fake/repo', skillPath: '/fake/skill.md', git, llm,
+      }),
+    ).rejects.toThrow(/at least 3 distinct changes/i);
+  });
+
+  it('does not call LLM when git log has fewer than 3 commits', async () => {
+    const git = makeGitRunner({
+      log: vi.fn().mockReturnValue('abc1234 Fix typo\ndef5678 Update docs'),
+    });
+    const llm = makeLlmRunner();
+
+    await runDraftChangelog({
+      from: 'v0.3.1', to: 'v0.4.0',
+      repoPath: '/fake/repo', skillPath: '/fake/skill.md', git, llm,
+    }).catch(() => {});
+    expect(llm.complete).not.toHaveBeenCalled();
+  });
+
+  it('proceeds when git log has exactly 3 commits', async () => {
+    const git = makeGitRunner(); // REALISTIC_GIT_LOG has exactly 3 commits
+    const llm = makeLlmRunner();
+
+    await expect(
+      runDraftChangelog({
+        from: 'v0.3.1', to: 'v0.4.0',
+        repoPath: '/fake/repo', skillPath: '/fake/skill.md', git, llm,
+      }),
+    ).resolves.toBeDefined();
+  });
+
+  it('includes commit count in the error message', async () => {
+    const git = makeGitRunner({
+      log: vi.fn().mockReturnValue('abc1234 Fix typo'),
+    });
+    const llm = makeLlmRunner();
+
+    await expect(
+      runDraftChangelog({
+        from: 'v0.3.1', to: 'v0.4.0',
+        repoPath: '/fake/repo', skillPath: '/fake/skill.md', git, llm,
+      }),
+    ).rejects.toThrow(/1/);
+  });
+});
+
+// ---------------------------------------------------------------------------
 // Git log size limit (Fix 2)
 // ---------------------------------------------------------------------------
 
 describe('runDraftChangelog — git log size limit', () => {
   it('passes git log through unchanged when it is under 40KB', async () => {
-    const smallLog = 'a'.repeat(39_999);
+    // Three realistic commit lines, padded to approach the 40KB limit
+    const pad = 'a'.repeat(13_000);
+    const smallLog = `abc1 Add feature ${pad}\ndef2 Fix bug ${pad}\nghi3 Update docs ${pad}`;
     const git = makeGitRunner({
       log: vi.fn().mockReturnValue(smallLog),
     });
