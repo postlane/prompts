@@ -31,8 +31,14 @@ async function readSkillFile(skillPath: string): Promise<string> {
 
 const GIT_LOG_MAX_BYTES = 40_000;
 const GIT_LOG_MAX_COMMITS = 30;
-const MAX_INPUT_CHARS = 400_000;
+// Rough upper bound: 4 chars ≈ 1 token for English prose/code mix.
+// Keeps context under Claude's practical quality ceiling for structured output.
+const MAX_INPUT_TOKENS = 100_000;
 const MIN_DISTINCT_CHANGES = 3;
+
+function estimateTokens(text: string): number {
+  return Math.ceil(text.length / 4);
+}
 
 function truncateGitLog(gitLog: string): { log: string; truncated: boolean } {
   if (gitLog.length <= GIT_LOG_MAX_BYTES) {
@@ -104,9 +110,10 @@ export async function runDraftChangelog(
     .filter(Boolean)
     .join('\n\n');
 
-  if (prompt.length > MAX_INPUT_CHARS) {
+  const estimatedTokens = estimateTokens(prompt);
+  if (estimatedTokens > MAX_INPUT_TOKENS) {
     throw new ChangelogError(
-      `Prompt exceeds maximum input length (${prompt.length} chars). Reduce the git log range or skill file size.`,
+      `Estimated prompt size (~${estimatedTokens.toLocaleString()} tokens) exceeds the ${MAX_INPUT_TOKENS.toLocaleString()}-token budget. Reduce the tag range or shorten the skill file.`,
     );
   }
 

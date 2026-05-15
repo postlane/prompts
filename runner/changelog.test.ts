@@ -399,8 +399,8 @@ describe('runDraftChangelog — contextTruncated in result', () => {
 
 describe('runDraftChangelog — max input length', () => {
   it('throws ChangelogError before calling LLM when prompt exceeds MAX_INPUT_CHARS (§review-ml-low)', async () => {
-    // 400KB skill file to push the prompt over the 400_000 char limit
-    const hugeSkill = 'a'.repeat(400_001);
+    // 401K chars ÷ 4 ≈ 100.25K tokens — just over the 100K token budget
+    const hugeSkill = 'a'.repeat(401_000);
     const git = makeGitRunner();
     const llm = makeLlmRunner();
 
@@ -413,7 +413,26 @@ describe('runDraftChangelog — max input length', () => {
         llm,
         skillContentOverride: hugeSkill,
       }),
-    ).rejects.toThrow(/prompt exceeds maximum input length/i);
+    ).rejects.toThrow(/token budget/i);
+    expect(llm.complete).not.toHaveBeenCalled();
+  });
+
+  it('throws ChangelogError before calling LLM when estimated tokens exceed 100K', async () => {
+    // ~401K chars ÷ 4 = ~100.25K tokens — just over the 100K token budget
+    const hugeSkill = 'a'.repeat(401_000);
+    const git = makeGitRunner();
+    const llm = makeLlmRunner();
+
+    await expect(
+      runDraftChangelog({
+        from: 'v0.3.1', to: 'v0.4.0',
+        repoPath: '/fake/repo',
+        skillPath: '/fake/skill.md',
+        git,
+        llm,
+        skillContentOverride: hugeSkill,
+      }),
+    ).rejects.toThrow(/token budget/i);
     expect(llm.complete).not.toHaveBeenCalled();
   });
 });
