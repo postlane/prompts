@@ -1,4 +1,4 @@
-<!-- postlane-version: 1.0.0 -->
+<!-- postlane-version: 1.2.0 -->
 
 # Postlane voice and writing guide
 
