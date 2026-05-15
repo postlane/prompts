@@ -1,0 +1,6 @@
+{
+  "trigger": "draft-product-hunt",
+  "voiceGuide": "",
+  "gitLogChars": 253,
+  "model": "claude-sonnet-4-6"
+}

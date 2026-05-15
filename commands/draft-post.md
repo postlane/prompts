@@ -1,4 +1,5 @@
-<!-- postlane-version: 1.0.0 -->
+<!-- postlane-version: 1.2.0 -->
+<!-- See base/forbidden-phrases.md for the full list of phrases to avoid -->
 
 # /draft-post
 
@@ -15,6 +16,17 @@ Draft short-form social posts for X, Bluesky, and Mastodon. This is a two-phase 
 3. Most recent `CHANGELOG.md` entry if present — prefer this over raw git log; it is already curated
 4. `README.md` if present — for project context
 5. `git log --oneline` since the last commit that generated a post (look for the most recent `.postlane/posts/*/meta.json` to find the watermark; if none, use the last 10 commits)
+
+### Empty context fallbacks
+
+**No commits in range / empty git log:** Do not proceed to angle proposals. Respond with:
+> No recent commits found. Stage or push at least one commit, then run `/draft-post` again.
+
+**README absent or empty:** Proceed without project context. Use the repository name and any description from `config.json` as a substitute. Note the absence when choosing angles that would normally require project background.
+
+**CHANGELOG absent or empty:** Skip CHANGELOG context entirely. Fall back to git log as the sole source of what changed. Do not invent changelog entries.
+
+**Voice guide absent:** Use the default voice (see Voice section below). Do not ask the user to create a voice guide — proceed silently.
 
 ### Analyse and propose
 

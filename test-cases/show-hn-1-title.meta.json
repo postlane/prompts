@@ -1,0 +1,6 @@
+{
+  "trigger": "draft-show-hn",
+  "voiceGuide": "",
+  "gitLogChars": 77,
+  "model": "claude-sonnet-4-6"
+}

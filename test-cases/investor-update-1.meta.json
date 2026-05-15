@@ -1,0 +1,6 @@
+{
+  "trigger": "draft-investor-update",
+  "voiceGuide": "",
+  "gitLogChars": 918,
+  "model": "claude-sonnet-4-6"
+}

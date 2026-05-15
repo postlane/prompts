@@ -1,0 +1,6 @@
+{
+  "trigger": "draft-blog",
+  "voiceGuide": "",
+  "gitLogChars": 1827,
+  "model": "claude-sonnet-4-6"
+}
