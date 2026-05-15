@@ -11,6 +11,7 @@ export const FORBIDDEN_PHRASES = [
   'Seamlessly',
   'The future of',
   "I'm proud to",
+  "I'm humbled to",
 ] as const;
 
 export type ForbiddenPhrase = (typeof FORBIDDEN_PHRASES)[number];
