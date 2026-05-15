@@ -112,7 +112,7 @@ Never use these phrases:
 
 ### Output
 
-Write one directory per angle selected (or two for `--ab`). Directory name: slugified angle name or `webhook-{commit-short-sha}` if trigger is a webhook event.
+Write one directory per angle selected (or two for `--ab`). Directory name format: `YYMMDD-{slug}` where `YYMMDD` is today's date and `{slug}` is the slugified angle name (e.g. `260515-atomic-file-writes`). For webhook-triggered drafts use `YYMMDD-webhook-{commit-short-sha}`. Keep slugs lowercase, hyphen-separated, 1–5 words.
 
 For each directory write:
 - `x.md` — X post text only
