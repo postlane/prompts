@@ -1,4 +1,5 @@
 <!-- postlane-version: 1.2.0 -->
+<!-- See base/forbidden-phrases.md for the full list of phrases to avoid -->
 
 # /draft-post
 
