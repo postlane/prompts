@@ -46,6 +46,16 @@ describe('validateLlmResponse — forbidden phrases', () => {
     expect(errors.map((e) => e.phrase)).toContain("I'm proud to");
   });
 
+  it('detects "Leverage" (as a verb)', () => {
+    const errors = validateLlmResponse('We leverage the latest AI models to generate posts.');
+    expect(errors.map((e) => e.phrase)).toContain('Leverage');
+  });
+
+  it("detects \"I'm humbled to\"", () => {
+    const errors = validateLlmResponse("I'm humbled to announce our partnership.");
+    expect(errors.map((e) => e.phrase)).toContain("I'm humbled to");
+  });
+
   it('returns the position of the match', () => {
     const text = 'Hello world. Seamlessly integrates.';
     const errors = validateLlmResponse(text);

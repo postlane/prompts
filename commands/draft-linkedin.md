@@ -31,10 +31,10 @@ Links at the end of the post perform better than links mid-post on LinkedIn. Lin
 - Overt self-promotion without substance
 
 Never use these phrases — they are more strictly enforced on LinkedIn than anywhere else:
-- "excited to share" / "thrilled to announce"
-- "game-changing" / "revolutionary" / "groundbreaking"
-- "dive into" / "delve into"
-- "leverage" (as a verb)
-- "seamlessly"
-- "the future of [category]"
-- any sentence starting with "I'm proud to"
+- "Excited to share" / "Thrilled to announce"
+- "Game-changing" / "Revolutionary" / "Groundbreaking"
+- "Dive into" / "Delve into"
+- "Leverage" (as a verb)
+- "Seamlessly"
+- "The future of [category]"
+- Any sentence starting with "I'm proud to" or "I'm humbled to"

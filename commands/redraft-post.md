@@ -32,10 +32,10 @@ This redraft only applies to the platforms in the original post's meta.json. If 
 Do not change the platforms list, the post folder name, or any field in `meta.json` other than `status`. Do not fetch new git context or re-read the changelog. This is a targeted revision, not a re-draft.
 
 Never use these phrases in any output:
-- "excited to share" / "thrilled to announce"
-- "game-changing" / "revolutionary" / "groundbreaking"
-- "dive into" / "delve into"
-- "leverage" (as a verb)
-- "seamlessly"
-- "the future of [category]"
-- any sentence starting with "I'm proud to"
+- "Excited to share" / "Thrilled to announce"
+- "Game-changing" / "Revolutionary" / "Groundbreaking"
+- "Dive into" / "Delve into"
+- "Leverage" (as a verb)
+- "Seamlessly"
+- "The future of [category]"
+- Any sentence starting with "I'm proud to" or "I'm humbled to"

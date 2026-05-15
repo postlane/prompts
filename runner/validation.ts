@@ -8,6 +8,7 @@ export const FORBIDDEN_PHRASES = [
   'Groundbreaking',
   'Dive into',
   'Delve into',
+  'Leverage',
   'Seamlessly',
   'The future of',
   "I'm proud to",

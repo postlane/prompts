@@ -22,10 +22,10 @@ No hashtags. Substack Notes does not use hashtags.
 - Marketing language — this audience is already subscribed
 
 Never use these phrases in any output:
-- "excited to share" / "thrilled to announce"
-- "game-changing" / "revolutionary" / "groundbreaking"
-- "dive into" / "delve into"
-- "leverage" (as a verb)
-- "seamlessly"
-- "the future of [category]"
-- any sentence starting with "I'm proud to"
+- "Excited to share" / "Thrilled to announce"
+- "Game-changing" / "Revolutionary" / "Groundbreaking"
+- "Dive into" / "Delve into"
+- "Leverage" (as a verb)
+- "Seamlessly"
+- "The future of [category]"
+- Any sentence starting with "I'm proud to" or "I'm humbled to"
