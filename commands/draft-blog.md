@@ -43,7 +43,7 @@ Do not write a general "what we've been working on" summary. Do not announce a p
 
 Read `draft_output_dir` from `.postlane/config.json`. If the field is absent, use `.postlane/drafts/` as the default. Create the directory if it does not exist.
 
-Choose a filename based on the article subject (default: `blog-post.md`). Write the full content to `{draft_output_dir}/{filename}`. Use a `# Title` heading that describes the subject directly (not "How We Built X" or "Introducing X" — describe the actual subject). Use `##` subheadings for major sections. Include code blocks where they add clarity. Write to the length the content requires. Do not include YAML frontmatter.
+Choose a filename using the format `YYMMDD-{slug}.md` where `YYMMDD` is today's date and `{slug}` is a 1–4 word lowercase hyphen-separated description of the article subject (e.g. `260515-atomic-file-writes.md`). Write the full content to `{draft_output_dir}/{filename}`. Use a `# Title` heading that describes the subject directly (not "How We Built X" or "Introducing X" — describe the actual subject). Use `##` subheadings for major sections. Include code blocks where they add clarity. Write to the length the content requires. Do not include YAML frontmatter.
 
 After writing, confirm: `Written to {draft_output_dir}/{filename}`.
 
