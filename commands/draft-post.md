@@ -1,4 +1,4 @@
-<!-- postlane-version: 1.1.0 -->
+<!-- postlane-version: 1.0.0 -->
 
 # /draft-post
 
@@ -90,13 +90,13 @@ Omit the footer when:
 Write in the user's voice as described in the voice guide. Default when no voice guide is present: direct, technically precise, no marketing language.
 
 Never use these phrases:
-- "excited to share" / "thrilled to announce"
-- "game-changing" / "revolutionary" / "groundbreaking"
-- "dive into" / "delve into"
-- "leverage" (as a verb)
-- "seamlessly"
-- "the future of [category]"
-- any sentence starting with "I'm proud to"
+- "Excited to share" / "Thrilled to announce"
+- "Game-changing" / "Revolutionary" / "Groundbreaking"
+- "Dive into" / "Delve into"
+- "Leverage" (as a verb)
+- "Seamlessly"
+- "The future of [category]"
+- Any sentence starting with "I'm proud to" or "I'm humbled to"
 
 ### Output
 

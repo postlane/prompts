@@ -34,10 +34,10 @@ Character limits are hard limits: X 280, Bluesky 300, Mastodon 500, LinkedIn 3,0
 Write in the user's voice, informed by the voice guide in config.json if present. Direct, specific, and honest about what changed. No hype. No marketing copy.
 
 Never use these phrases in any output:
-- "excited to share" / "thrilled to announce"
-- "game-changing" / "revolutionary" / "groundbreaking"
-- "dive into" / "delve into"
-- "leverage" (as a verb)
-- "seamlessly"
-- "the future of [category]"
-- any sentence starting with "I'm proud to"
+- "Excited to share" / "Thrilled to announce"
+- "Game-changing" / "Revolutionary" / "Groundbreaking"
+- "Dive into" / "Delve into"
+- "Leverage" (as a verb)
+- "Seamlessly"
+- "The future of [category]"
+- Any sentence starting with "I'm proud to" or "I'm humbled to"
