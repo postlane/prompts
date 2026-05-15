@@ -8,9 +8,11 @@ export const FORBIDDEN_PHRASES = [
   'Groundbreaking',
   'Dive into',
   'Delve into',
+  'Leverage',
   'Seamlessly',
   'The future of',
   "I'm proud to",
+  "I'm humbled to",
 ] as const;
 
 export type ForbiddenPhrase = (typeof FORBIDDEN_PHRASES)[number];
