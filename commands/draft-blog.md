@@ -1,4 +1,4 @@
-<!-- postlane-version: 1.0.0 -->
+<!-- postlane-version: 1.0.1 -->
 <!-- See base/forbidden-phrases.md for the full list of phrases to avoid -->
 ---
 output_type: markdown_file
@@ -41,9 +41,11 @@ Do not write a general "what we've been working on" summary. Do not announce a p
 
 ## Output
 
-Write the full content of the draft article. Use a `# Title` heading that describes the subject directly (not "How We Built X" or "Introducing X" — describe the actual subject). Use `##` subheadings for major sections. Include code blocks where they add clarity. Write to the length the content requires — not shorter to seem minimal, not longer to seem thorough.
+Read `draft_output_dir` from `.postlane/config.json`. If the field is absent, use `.postlane/drafts/` as the default. Create the directory if it does not exist.
 
-The output filename defaults to `blog-post.md` unless the article subject suggests a more specific name. Do not include YAML frontmatter.
+Choose a filename based on the article subject (default: `blog-post.md`). Write the full content to `{draft_output_dir}/{filename}`. Use a `# Title` heading that describes the subject directly (not "How We Built X" or "Introducing X" — describe the actual subject). Use `##` subheadings for major sections. Include code blocks where they add clarity. Write to the length the content requires. Do not include YAML frontmatter.
+
+After writing, confirm: `Written to {draft_output_dir}/{filename}`.
 
 ## Voice
 
