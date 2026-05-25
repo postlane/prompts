@@ -1,9 +1,9 @@
-<!-- postlane-version: 1.3.0 -->
+<!-- postlane-version: 1.4.0 -->
 <!-- See base/forbidden-phrases.md for the full list of phrases to avoid -->
 
 # /draft-post
 
-Draft short-form social posts for X, Bluesky, and Mastodon. This is a two-phase command: you propose angles first, then write posts only after the user picks one.
+Draft short-form social posts for X, Bluesky, and Mastodon. Three phases: propose angles → develop a message brief → write posts. No platform files are written until the user explicitly confirms the brief.
 
 ---
 
@@ -60,13 +60,39 @@ Then stop. Do not write any posts until the user responds.
 
 ---
 
-## Phase 2 — Write posts (only after user picks)
+## Phase 2 — Develop message brief (only after user picks an angle)
 
-Once the user picks an angle, write the posts.
+Once the user picks an angle, develop a concrete message brief. Do not write any post copy yet.
+
+Output the brief in this format:
+
+---
+
+**Message brief — [Angle name]**
+
+**Core claim:** [One sentence. The single thing being said — strip everything else.]
+**Hook:** [How the post opens. The first line or the opening move.]
+**Supporting detail:** [The one fact, example, or proof point that makes it land.]
+**Closes with:** [How it ends — a question, a CTA, or a plain statement.]
+**Tone note:** [One phrase. Any adjustment from the voice guide for this specific post.]
+
+---
+
+After the brief, ask:
+
+> Happy with this direction? Say **yes** to write the posts, or tell me what to change.
+
+Then stop. If the user gives feedback, revise the brief and ask the same question again. Repeat until the user confirms. Do not write platform files until you receive an explicit yes.
+
+---
+
+## Phase 3 — Write posts (only after explicit confirmation)
+
+Once the user confirms the message brief, write the posts.
 
 ### If `--ab` was requested
 
-Generate **two variants** (A and B) of the chosen angle for each platform. Variants must differ meaningfully — different hook, different framing, or different CTA. Label them clearly:
+At the message brief stage, present **two brief variants** (A and B) with meaningfully different hooks or framings. Ask the user to confirm one or both before writing. Once confirmed, generate the platform posts for the approved variant(s). Label output clearly:
 
 ```
 VARIANT A — [brief angle descriptor]
