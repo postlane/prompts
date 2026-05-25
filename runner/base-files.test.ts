@@ -67,7 +67,7 @@ describe('base/system-prompt.md — existence', () => {
   });
 
   it('first line is the version comment', () => {
-    expect(firstLine(readBase('system-prompt.md'))).toBe('<!-- postlane-version: 1.3.0 -->');
+    expect(firstLine(readBase('system-prompt.md'))).toBe('<!-- postlane-version: 1.4.0 -->');
   });
 });
 
