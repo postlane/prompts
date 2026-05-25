@@ -58,7 +58,7 @@ describe('draft-post.md', () => {
   });
 
   it('first line is the version comment', () => {
-    expect(firstLine(read('draft-post.md'))).toBe('<!-- postlane-version: 1.3.0 -->');
+    expect(firstLine(read('draft-post.md'))).toBe('<!-- postlane-version: 1.4.0 -->');
   });
 
   it('sets platforms to x, bluesky, mastodon (short-form bundle)', () => {
