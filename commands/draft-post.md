@@ -1,4 +1,4 @@
-<!-- postlane-version: 1.4.0 -->
+<!-- postlane-version: 1.5.0 -->
 <!-- See base/forbidden-phrases.md for the full list of phrases to avoid -->
 
 # /draft-post
@@ -71,6 +71,7 @@ Output the brief in this format:
 **Message brief — [Angle name]**
 
 **Core claim:** [One sentence. The single thing being said — strip everything else.]
+**Reader's situation:** [One sentence. What the reader experiences or feels before they encounter this — something they will recognise in themselves.]
 **Hook:** [How the post opens. The first line or the opening move.]
 **Supporting detail:** [The one fact, example, or proof point that makes it land.]
 **Closes with:** [How it ends — a question, a CTA, or a plain statement.]

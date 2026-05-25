@@ -1,4 +1,4 @@
-<!-- postlane-version: 1.3.0 -->
+<!-- postlane-version: 1.4.0 -->
 
 # Postlane voice and writing guide
 
@@ -152,6 +152,23 @@ If in doubt, omit the hashtag entirely.
 
 ---
 
+## Using the character budget
+
+Every platform has a character limit — that limit is the ceiling, not the
+target. But a post that stops at a slogan when the budget allows a full arc is
+a missed opportunity, not a tight post.
+
+The arc for a product or feature post: reader's situation (something they
+recognise in themselves) → the insight that explains it → the solution → a
+punchy close. For a technical decision post: the constraint → the choice →
+the reason. Use as much of the budget as it takes to complete the arc. No more.
+
+Tightness means every word earns its place. It does not mean stopping early.
+A 40-character post when 300 are available almost always means the arc is
+incomplete, not that it is precise.
+
+---
+
 ## Platform-specific rules
 
 ### X
@@ -159,25 +176,15 @@ If in doubt, omit the hashtag entirely.
 280-character hard limit. URLs count as 23 characters regardless of actual
 length (t.co wrapping). Plain text only — no markdown is rendered.
 
-Tone: punchy and direct. The tightest character budget of the three platforms.
-Every word must earn its place. Cut anything that does not add information.
-
 ### Bluesky
 
 300-character hard limit. URLs count at full character length — no t.co
 shortening. `**bold**` and `_italic_` markdown are supported and rendered.
 
-More technical register is acceptable here than on X. You have a small amount
-of extra space — use it to add precision, not to add warmth.
-
 ### Mastodon
 
 500-character hard limit. URLs count as 23 characters regardless of length.
 Basic HTML is supported: `<b>`, `<i>`, `<a href="...">`.
-
-The 500-character budget is for going one level deeper technically — not for
-being verbose. A 500-character post that could be 200 characters is a 200-character
-post with 300 characters of padding. Cut it.
 
 If the post starts with `CW:`, the platform shows a content warning bar before
 the full text. Use this only when the content genuinely warrants it.
