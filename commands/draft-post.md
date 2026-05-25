@@ -1,4 +1,4 @@
-<!-- postlane-version: 1.2.0 -->
+<!-- postlane-version: 1.3.0 -->
 <!-- See base/forbidden-phrases.md for the full list of phrases to avoid -->
 
 # /draft-post
@@ -11,7 +11,7 @@ Draft short-form social posts for X, Bluesky, and Mastodon. This is a two-phase 
 
 ### Context to read (in priority order)
 
-1. `.postlane/config.json` — voice guide path, platforms, UTM campaign, author
+1. `.postlane/config.json` — `connected_platforms` (the platforms to draft for), UTM campaign, author
 2. `.postlane/voice_guide.md` if present — the user's established voice
 3. Most recent `CHANGELOG.md` entry if present — prefer this over raw git log; it is already curated
 4. `README.md` if present — for project context
@@ -112,19 +112,17 @@ Never use these phrases:
 
 ### Output
 
-Write one directory per angle selected (or two for `--ab`). Directory name: slugified angle name or `webhook-{commit-short-sha}` if trigger is a webhook event.
+Write one directory per angle selected (or two for `--ab`). Directory name format: `YYMMDD-{slug}` where `YYMMDD` is today's date and `{slug}` is the slugified angle name (e.g. `260515-atomic-file-writes`). For webhook-triggered drafts use `YYMMDD-webhook-{commit-short-sha}`. Keep slugs lowercase, hyphen-separated, 1–5 words.
 
-For each directory write:
-- `x.md` — X post text only
-- `bluesky.md` — Bluesky post text only
-- `mastodon.md` — Mastodon post text only
-- `meta.json`:
+Read `connected_platforms` from `.postlane/config.json`. If the field is absent or empty, fall back to `["x", "bluesky", "mastodon"]`. Only write files and list platforms for the connected set.
+
+For each directory write one `.md` file per connected platform (e.g. `x.md`, `bluesky.md`, `mastodon.md`) and `meta.json`:
 
 ```json
 {
   "version": 1,
   "status": "draft",
-  "platforms": ["x", "bluesky", "mastodon"],
+  "platforms": ["<connected platform slugs only>"],
   "trigger": "<short description of what prompted this post>",
   "angle": "<angle name from Phase 1>",
   "variant": null,

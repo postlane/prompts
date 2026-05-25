@@ -1,4 +1,4 @@
-<!-- postlane-version: 1.0.0 -->
+<!-- postlane-version: 1.0.1 -->
 <!-- See base/forbidden-phrases.md for the full list of phrases to avoid -->
 ---
 output_type: markdown_file
@@ -48,7 +48,13 @@ A short, specific update is better than a long, padded one.
 
 ## Output
 
-Write the full content of `newsletter.md`. Start with a plain Markdown heading (`# Update — [Month Year]` or similar, matching the date of the most recent commit). No YAML frontmatter. No meta-commentary about the draft process.
+Read `draft_output_dir` from `.postlane/config.json`. If the field is absent, use `.postlane/drafts/` as the default. Create the directory if it does not exist.
+
+Choose a filename using the format `YYMMDD-newsletter.md` where `YYMMDD` is today's date (e.g. `260515-newsletter.md`). If the update has a clear distinguishing subject (e.g. a specific release or milestone), append a short slug before `newsletter`: `YYMMDD-{slug}-newsletter.md` (e.g. `260515-oauth-rewrite-newsletter.md`). Keep slugs lowercase, hyphen-separated, 1–4 words.
+
+Write the full content to `{draft_output_dir}/{filename}`. Start with a plain Markdown heading (`# Update — [Month Year]` or similar, matching the date of the most recent commit). No YAML frontmatter. No meta-commentary about the draft process.
+
+After writing, confirm: `Written to {draft_output_dir}/{filename}`.
 
 ## Voice constraints
 

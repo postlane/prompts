@@ -1,4 +1,4 @@
-<!-- postlane-version: 1.0.0 -->
+<!-- postlane-version: 1.0.1 -->
 <!-- See base/forbidden-phrases.md for the full list of phrases to avoid -->
 ---
 output_type: markdown_file
@@ -42,7 +42,13 @@ Each section should be 2–5 sentences or a short bullet list. The entire update
 
 ## Output
 
-Write the full content of `investor-update.md`. Use `##` headings for each of the four sections. No YAML frontmatter. Include the date at the top as a plain line (not a heading).
+Read `draft_output_dir` from `.postlane/config.json`. If the field is absent, use `.postlane/drafts/` as the default. Create the directory if it does not exist.
+
+Choose a filename using the format `YYMMDD-investor-update.md` where `YYMMDD` is today's date. If the update covers a notable milestone, append a short slug: `YYMMDD-{slug}-investor-update.md` (e.g. `260515-public-beta-investor-update.md`). Keep slugs lowercase, hyphen-separated, 1–4 words.
+
+Write the full content to `{draft_output_dir}/{filename}`. Use `##` headings for each of the four sections. No YAML frontmatter. Include the date at the top as a plain line (not a heading).
+
+After writing, confirm: `Written to {draft_output_dir}/{filename}`.
 
 ## Voice constraints
 
