@@ -97,7 +97,7 @@ describe('draft-newsletter.md — existence and structure', () => {
   });
 
   it('first line is the version comment', () => {
-    expect(firstLine(readCommand('draft-newsletter.md'))).toBe('<!-- postlane-version: 1.0.0 -->');
+    expect(firstLine(readCommand('draft-newsletter.md'))).toBe('<!-- postlane-version: 1.0.1 -->');
   });
 
   it('has output_type: markdown_file in frontmatter', () => {
@@ -132,7 +132,7 @@ describe('draft-investor-update.md — existence and structure', () => {
   });
 
   it('first line is the version comment', () => {
-    expect(firstLine(readCommand('draft-investor-update.md'))).toBe('<!-- postlane-version: 1.0.0 -->');
+    expect(firstLine(readCommand('draft-investor-update.md'))).toBe('<!-- postlane-version: 1.0.1 -->');
   });
 
   it('has output_type: markdown_file in frontmatter', () => {
@@ -181,7 +181,7 @@ describe('draft-blog.md — existence and structure', () => {
   });
 
   it('first line is the version comment', () => {
-    expect(firstLine(readCommand('draft-blog.md'))).toBe('<!-- postlane-version: 1.0.0 -->');
+    expect(firstLine(readCommand('draft-blog.md'))).toBe('<!-- postlane-version: 1.0.1 -->');
   });
 
   it('has output_type: markdown_file in frontmatter', () => {
