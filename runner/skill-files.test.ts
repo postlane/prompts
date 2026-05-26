@@ -58,12 +58,22 @@ describe('draft-post.md', () => {
   });
 
   it('first line is the version comment', () => {
-    expect(firstLine(read('draft-post.md'))).toBe('<!-- postlane-version: 1.5.0 -->');
+    expect(firstLine(read('draft-post.md'))).toBe('<!-- postlane-version: 1.6.0 -->');
   });
 
-  it('sets platforms to x, bluesky, mastodon (short-form bundle)', () => {
+  it('reads connected_platforms from config.json to determine output platforms', () => {
     const content = read('draft-post.md');
-    expect(content).toMatch(/x.*bluesky.*mastodon|platforms.*x.*bluesky|short.form/i);
+    expect(content).toMatch(/connected_platforms/);
+  });
+
+  it('does not fall back to a default platform list when connected_platforms is absent (derived-platforms model)', () => {
+    const content = read('draft-post.md');
+    expect(content).not.toMatch(/fall back to.*\[.*x.*bluesky/i);
+  });
+
+  it('stops with connect-channel message when connected_platforms is absent', () => {
+    const content = read('draft-post.md').toLowerCase();
+    expect(content).toMatch(/no.*channel.*connected|connect.*channel/i);
   });
 
   it('prefers CHANGELOG.md over raw git log (§7.1.5)', () => {

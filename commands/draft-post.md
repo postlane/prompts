@@ -1,4 +1,4 @@
-<!-- postlane-version: 1.5.0 -->
+<!-- postlane-version: 1.6.0 -->
 <!-- See base/forbidden-phrases.md for the full list of phrases to avoid -->
 
 # /draft-post
@@ -18,6 +18,9 @@ Draft short-form social posts for X, Bluesky, and Mastodon. Three phases: propos
 5. `git log --oneline` since the last commit that generated a post (look for the most recent `.postlane/posts/*/meta.json` to find the watermark; if none, use the last 10 commits)
 
 ### Empty context fallbacks
+
+**No channels connected:** Do not proceed to angle proposals. Respond with:
+> No channels connected. Connect at least one social channel in Postlane Settings → Channels, then run `/draft-post` again.
 
 **No commits in range / empty git log:** Do not proceed to angle proposals. Respond with:
 > No recent commits found. Stage or push at least one commit, then run `/draft-post` again.
@@ -141,7 +144,7 @@ Never use these phrases:
 
 Write one directory per angle selected (or two for `--ab`). Directory name format: `YYMMDD-{slug}` where `YYMMDD` is today's date and `{slug}` is the slugified angle name (e.g. `260515-atomic-file-writes`). For webhook-triggered drafts use `YYMMDD-webhook-{commit-short-sha}`. Keep slugs lowercase, hyphen-separated, 1–5 words.
 
-Read `connected_platforms` from `.postlane/config.json`. If the field is absent or empty, fall back to `["x", "bluesky", "mastodon"]`. Only write files and list platforms for the connected set.
+Read `connected_platforms` from `.postlane/config.json`. If the field is absent or empty, apply the **No channels connected** fallback from Phase 1 — do not write any files. Only write files and list platforms for the connected set.
 
 For each directory write one `.md` file per connected platform (e.g. `x.md`, `bluesky.md`, `mastodon.md`) and `meta.json`:
 
