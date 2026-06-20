@@ -42,3 +42,13 @@ Never use these phrases in any output:
 - "Seamlessly"
 - "The future of [category]"
 - Any sentence starting with "I'm proud to" or "I'm humbled to"
+
+## meta.json
+
+After writing all platform post files, write a `meta.json` into the same post folder:
+
+```json
+{"command": "draft-changelog"}
+```
+
+The Postlane desktop app merges this with its own fields on pickup. Do not include any other fields.

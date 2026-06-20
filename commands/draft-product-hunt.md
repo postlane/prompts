@@ -61,3 +61,28 @@ Never use these phrases — more strictly enforced on tagline and description th
 - "Seamlessly"
 - "The future of [category]"
 - Any sentence starting with "I'm proud to" or "I'm humbled to"
+
+## Output
+
+Write all five files into `.postlane/posts/YYMMDD-product-hunt/` where `YYMMDD` is today's date (e.g. `260620` for 20 June 2026). If a folder with that name already exists, append `-2` to avoid overwriting.
+
+Files to write:
+- `product-hunt-tagline.txt`
+- `product-hunt-description.txt`
+- `product-hunt-maker-comment.txt`
+- `product-hunt-topics.txt`
+- `meta.json` (see below)
+
+After writing, confirm:
+
+> Written to `.postlane/posts/YYMMDD-product-hunt/`. The draft will appear in the Postlane desktop app queue.
+
+## meta.json
+
+Write a `meta.json` into the same post folder:
+
+```json
+{"command": "draft-product-hunt"}
+```
+
+The Postlane desktop app merges this with its own fields on pickup. Do not include any other fields.
