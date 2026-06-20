@@ -47,3 +47,26 @@ Never use these phrases in any output:
 - "Seamlessly"
 - "The future of [category]"
 - Any sentence starting with "I'm proud to" or "I'm humbled to"
+
+## Output
+
+Write all three files into `.postlane/posts/YYMMDD-show-hn/` where `YYMMDD` is today's date (e.g. `260620` for 20 June 2026). If a folder with that name already exists, append `-2` to avoid overwriting.
+
+Files to write:
+- `show-hn-title.txt`
+- `show-hn-comment.txt`
+- `meta.json` (see below)
+
+After writing, confirm:
+
+> Written to `.postlane/posts/YYMMDD-show-hn/`. The draft will appear in the Postlane desktop app queue.
+
+## meta.json
+
+Write a `meta.json` into the same post folder:
+
+```json
+{"command": "draft-show-hn"}
+```
+
+The Postlane desktop app merges this with its own fields on pickup. Do not include any other fields.
